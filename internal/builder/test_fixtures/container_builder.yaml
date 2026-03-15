@@ -1,0 +1,30 @@
+parameters:
+    param_a: value_a
+    param_b: value_b
+    param_c: 123
+    param_d: false
+services:
+    github.com/tmilos/godi.Config:
+        constructor: github.com/tmilos/godi.NewConfig
+    "*github.com/tmilos/godi.SomeType":
+        constructor: github.com/tmilos/godi.NewSomeType
+        arguments:
+            - "@github.com/tmilos/godi.Config"
+            - "%param_a%"
+        hasError: true
+        tags:
+            - simple.tag
+            -   name: complex.tag
+                a: a
+                x: 1
+    github.com/tmilos/godi.AnotherTypeFactory:
+        constructor: github.com/tmilos/godi.NewAnotherTypeFactory
+        arguments:
+            - "%param_b%"
+    "*github.com/tmilos/godi.AnotherType":
+        factory: github.com/tmilos/godi.AnotherTypeFactory
+        factoryMethod: Create
+        arguments:
+            - "@*github.com/tmilos/godi.SomeType"
+            - 42
+            - true
